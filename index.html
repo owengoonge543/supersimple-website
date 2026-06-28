@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Ssekabira Spray Works</title>
+    <style>
+        /* --- BRAND DESIGN SYSTEM & THEME --- */
+        :root {
+            --bg-dark: #0f1115;       /* Deep industrial charcoal */
+            --bg-card: #161920;       /* Slightly lighter gray for elements */
+            --neon-blue: #00d2ff;     /* Primary electric accent color */
+            --neon-glow: rgba(0, 210, 255, 0.4);
+            --text-light: #f4f5f7;    /* Crisp primary text */
+            --text-muted: #94a3b8;    /* Readable secondary body copy */
+            --white: #ffffff;
+            --font-stack: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* --- STYLESHEET RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- LOGO & NAVIGATION --- */
+        header {
+            background-color: rgba(22, 25, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #222733;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        /* Branded Text-Logo Styling */
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-main {
+            color: var(--white);
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            margin-right: 8px;
+        }
+
+        .logo-accent {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-glow);
+        }
+
+        /* --- HERO BANNER SECTION --- */
+        .hero {
+            padding: 8rem 0;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.08), transparent 45%),
+                        linear-gradient(to bottom, #11141b, var(--bg-dark));
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            font-style: italic;
+        }
+
+        .btn-neon {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            color: var(--bg-dark);
+            background-color: var(--neon-blue);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 210, 255, 0.7);
+            background-color: var(--white);
+        }
+
+        /* --- FEATURES/BENEFITS SECTION --- */
+        .features {
+            padding: 6rem 0;
+            background-color: var(--bg-card);
+            border-top: 1px solid #222733;
+            border-bottom: 1px solid #222733;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 span {
+            color: var(--neon-blue);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-dark);
+            padding: 3rem 2rem;
+            border-radius: 6px;
+            border: 1px solid #222733;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER COMPONENT --- */
+        footer {
+            background-color: #0b0c0f;
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #556375;
+            border-top: 1px solid #161920;
+        }
+
+        /* --- RESPONSIVE ADAPTATIONS --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR & BRANDED TEXT LOGO -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-main">SK</span>
+                <span class="logo-accent">Ssekabira Spray Works</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="sk_gallery_page.html">gallery</a></li>
+                    <li><a href="work.html">Our Work</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN HERO BANNER -->
+    <section class="hero">
+        <div class="container">
+            <h1>Premium Automotive<br><span>Spray Painting</span></h1>
+            <p>"Bringing vibrant color and showroom shine back to your ride."</p>
+            <a href="contact.html" class="btn-neon">Book A Consultation</a>
+        </div>
+    </section>
+
+    <!-- KEY WORKSHOP FEATURES -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose <span>Our Workshop</span></h2>
+            </div>
+            <div class="feature-grid">
+                
+                <!-- Benefit Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Flawless Color Matching</h3>
+                    <p>Using advanced digital tinting technology to match any manufacturer or custom color profile perfectly with zero variance.</p>
+                </div>
+
+                <!-- Benefit Card 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Premium Oven Baking</h3>
+                    <p>Our controlled, dust-free spray booth ovens cure coats evenly under optimal thermal profiles for maximum clear-coat durability.</p>
+                </div>
+
+                <!-- Benefit Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Showroom Finish</h3>
+                    <p>Multi-stage compounding, wet sanding, and paint correction guarantee a glass-smooth mirror finish before handover.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ssekabira Spray Works. All rights reserved. Custom built by professional design framework.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

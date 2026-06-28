@@ -1,0 +1,269 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--neon:#00d4ff;--dark:#080c14;--dark2:#0d1420;--card-bg:#0f1926;--text-light:#e8f4ff;--text-muted:#7a9bb5}
+.site{background:#080c14;color:#e8f4ff;font-family:var(--font-sans,system-ui,sans-serif);width:100%}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#080c14;border-bottom:1px solid #00d4ff18}
+.logo{font-size:20px;font-weight:500;color:#fff}.logo span{color:#00d4ff}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{font-size:13px;color:#7a9bb5;text-decoration:none}.nav-links a:hover,.nav-links a.active{color:#00d4ff}
+.nav-cta{background:#00d4ff;color:#080c14;font-size:13px;font-weight:500;padding:8px 18px;border-radius:6px;border:none;cursor:pointer}
+.page-hero{padding:44px 28px 36px;border-bottom:1px solid #00d4ff12;text-align:center}
+.page-tag{display:inline-flex;align-items:center;gap:6px;background:#00d4ff14;border:1px solid #00d4ff33;color:#00d4ff;font-size:12px;padding:4px 14px;border-radius:99px;margin-bottom:16px}
+.page-hero h1{font-size:30px;font-weight:500;color:#fff;margin-bottom:10px}
+.page-hero p{font-size:14px;color:#7a9bb5;max-width:420px;margin:0 auto;line-height:1.6}
+.filter-bar{display:flex;gap:8px;padding:20px 28px;overflow-x:auto;border-bottom:1px solid #00d4ff10;flex-wrap:wrap}
+.filter-btn{padding:7px 16px;border-radius:99px;font-size:13px;border:1px solid #00d4ff22;background:transparent;color:#7a9bb5;cursor:pointer;white-space:nowrap;transition:all .15s}
+.filter-btn.active{background:#00d4ff;color:#080c14;border-color:#00d4ff;font-weight:500}
+.filter-btn:hover:not(.active){border-color:#00d4ff55;color:#00d4ff}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:28px}
+.gallery-item{background:#0f1926;border:1px solid #00d4ff14;border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .15s}
+.gallery-item:hover{border-color:#00d4ff44;transform:translateY(-3px)}
+.gallery-item.featured{grid-column:span 2}
+.img-placeholder{width:100%;background:#0d1a2a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#00d4ff;position:relative;overflow:hidden}
+.img-placeholder.tall{height:220px}.img-placeholder.short{height:160px}
+.img-placeholder i{font-size:32px;opacity:.4}
+.img-placeholder .car-label{font-size:11px;color:#00d4ff;opacity:.5;margin-top:6px}
+.ba-strip{display:flex;width:100%;height:100%}
+.ba-before,.ba-after{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.ba-before{background:#0a121e;border-right:1px solid #00d4ff22}
+.ba-after{background:#0d1f35}
+.ba-label{font-size:10px;font-weight:500;letter-spacing:.06em;padding:3px 8px;border-radius:99px}
+.ba-before .ba-label{background:#ffffff12;color:#7a9bb5}
+.ba-after .ba-label{background:#00d4ff22;color:#00d4ff}
+.gallery-info{padding:14px 16px}
+.gallery-info h3{font-size:14px;font-weight:500;color:#fff;margin-bottom:4px}
+.gallery-info p{font-size:12px;color:#7a9bb5}
+.gallery-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.gtag{font-size:11px;background:#00d4ff14;color:#00d4ff;padding:3px 10px;border-radius:99px}
+.stats-strip{display:flex;justify-content:center;gap:40px;padding:32px 28px;border-top:1px solid #00d4ff10;border-bottom:1px solid #00d4ff10;background:#0d1420;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:26px;font-weight:500;color:#00d4ff}
+.stat-label{font-size:12px;color:#7a9bb5;margin-top:2px}
+.cta-strip{padding:44px 28px;text-align:center;background:#080c14}
+.cta-strip h2{font-size:22px;font-weight:500;color:#fff;margin-bottom:10px}
+.cta-strip p{font-size:14px;color:#7a9bb5;margin-bottom:24px}
+.btn-primary{background:#00d4ff;color:#080c14;font-size:14px;font-weight:500;padding:12px 26px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.footer-min{background:#050810;border-top:1px solid #00d4ff12;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-min p{font-size:12px;color:#4a6a80}
+.social-links{display:flex;gap:8px}
+.social-btn{width:30px;height:30px;background:#00d4ff14;border:1px solid #00d4ff22;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#00d4ff;font-size:14px;cursor:pointer}
+@media(max-width:520px){.gallery-item.featured{grid-column:span 1}.gallery-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="site">
+  <nav class="navbar">
+    <div class="logo">SK<span>.</span>ssekabira spray works</div>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="sk_gallery_page.html" class="active">Gallery</a></li>
+      <li><a href="work.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Get a quote</button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-tag"><i class="ti ti-photo" aria-hidden="true"></i> Our work</div>
+    <h1>Before and after — real results</h1>
+    <p>Every photo below is from a real SK AutoFinish job. Browse by service type or scroll through our full portfolio.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this,'all')">All work</button>
+    <button class="filter-btn" onclick="setFilter(this,'respray')">Full resprays</button>
+    <button class="filter-btn" onclick="setFilter(this,'colour')">Colour changes</button>
+    <button class="filter-btn" onclick="setFilter(this,'custom')">Custom finishes</button>
+    <button class="filter-btn" onclick="setFilter(this,'dent')">Dent repair</button>
+    <button class="filter-btn" onclick="setFilter(this,'mod')">Body modifications</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item featured" data-cat="colour">
+      <div class="img-placeholder tall">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:36px;opacity:.3"></i>
+            <div class="car-label" style="opacity:.7">Original silver</div>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:36px;opacity:.5;color:#00d4ff"></i>
+            <div class="car-label" style="opacity:.9">Midnight blue metallic</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Toyota Land Cruiser — full colour change</h3>
+        <p>Silver to midnight blue metallic, windows-out full strip, all jambs matched</p>
+        <div class="gallery-tags"><span class="gtag">Colour change</span><span class="gtag">Metallic</span><span class="gtag">Full strip</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="custom">
+      <div class="img-placeholder short">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.3"></i>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.5;color:#555"></i>
+            <div class="car-label" style="color:#aaa;opacity:.9;font-size:10px">Matte black</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>BMW 3 Series — matte black respray</h3>
+        <p>Full respray in matte black with gloss black trim accents</p>
+        <div class="gallery-tags"><span class="gtag">Custom finish</span><span class="gtag">Matte</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="dent">
+      <div class="img-placeholder short">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:24px;opacity:.4;color:#e86040"></i>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-check" aria-hidden="true" style="font-size:24px;opacity:.6;color:#00d4ff"></i>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Subaru Forester — door dent repair</h3>
+        <p>Full panel beating, filler, prime and colour-matched respray on two doors</p>
+        <div class="gallery-tags"><span class="gtag">Dent repair</span><span class="gtag">Panel respray</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="respray">
+      <div class="img-placeholder short">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.25"></i>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.5;color:#c8a040"></i>
+            <div class="car-label" style="color:#c8a040;opacity:.9;font-size:10px">Pearl gold</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Mercedes C-Class — pearl gold respray</h3>
+        <p>Factory white to pearl gold, full body single-stage respray</p>
+        <div class="gallery-tags"><span class="gtag">Full respray</span><span class="gtag">Pearl</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item featured" data-cat="mod">
+      <div class="img-placeholder tall">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:36px;opacity:.3"></i>
+            <div class="car-label" style="opacity:.7">Standard bumpers</div>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:36px;opacity:.5;color:#e86040"></i>
+            <div class="car-label" style="color:#e86040;opacity:.9">Sport kit + candy red</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Toyota Mark X — full sport bodykit and respray</h3>
+        <p>Widebody kit fitted and painted in candy red with gloss black spoiler and side skirts</p>
+        <div class="gallery-tags"><span class="gtag">Body modification</span><span class="gtag">Bodykit</span><span class="gtag">Candy red</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="custom">
+      <div class="img-placeholder short">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.3"></i>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.5;color:#9060e0"></i>
+            <div class="car-label" style="color:#9060e0;opacity:.9;font-size:10px">Chrome purple</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Honda Fit — chrome purple custom</h3>
+        <p>Two-tone chrome purple and gloss black roof with satin finish trim</p>
+        <div class="gallery-tags"><span class="gtag">Custom finish</span><span class="gtag">Two-tone</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="respray">
+      <div class="img-placeholder short">
+        <div class="ba-strip">
+          <div class="ba-before">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.3"></i>
+            <div class="ba-label">Before</div>
+          </div>
+          <div class="ba-after">
+            <i class="ti ti-car" aria-hidden="true" style="font-size:28px;opacity:.5;color:#ffffff"></i>
+            <div class="car-label" style="color:#aaa;font-size:10px">Gloss white</div>
+            <div class="ba-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-info">
+        <h3>Nissan X-Trail — full restoration respray</h3>
+        <p>Faded and scratched original paint fully restored to gloss factory white</p>
+        <div class="gallery-tags"><span class="gtag">Full respray</span><span class="gtag">Restoration</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Cars completed</div></div>
+    <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">Colours available</div></div>
+    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Years in business</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Work guaranteed</div></div>
+  </div>
+
+  <div class="cta-strip">
+    <h2>Ready to transform your car?</h2>
+    <p>Send us photos and we'll get back to you with a quote within 24 hours.</p>
+    <button class="btn-primary"><i class="ti ti-file-description" aria-hidden="true"></i> Get a free quote</button>
+  </div>
+
+  <div class="footer-min">
+    <p>© 2025 SK Auto Finish · Kampala, Uganda</p>
+    <div class="social-links">
+      <div class="social-btn"><i class="ti ti-brand-facebook" aria-hidden="true"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-instagram" aria-hidden="true"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function setFilter(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>

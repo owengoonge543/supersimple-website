@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Ssekabira Spray Works</title>
+    <style>
+        /* --- BRAND DESIGN SYSTEM & THEME --- */
+        :root {
+            --bg-dark: #0f1115;       
+            --bg-card: #161920;       
+            --neon-blue: #00d2ff;     
+            --neon-glow: rgba(0, 210, 255, 0.4);
+            --text-light: #f4f5f7;    
+            --text-muted: #94a3b8;    
+            --white: #ffffff;
+            --font-stack: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* --- STYLESHEET RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- LOGO & NAVIGATION --- */
+        header {
+            background-color: rgba(22, 25, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #222733;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-main {
+            color: var(--white);
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            margin-right: 8px;
+        }
+
+        .logo-accent {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-glow);
+        }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            padding: 5rem 0 3rem 0;
+            text-align: center;
+            background: linear-gradient(to bottom, #11141b, var(--bg-dark));
+            border-bottom: 1px solid #161920;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTACT WRAPPER SYSTEM --- */
+        .contact-section {
+            padding: 4rem 0 6rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* --- COLUMN 1: INFORMATION --- */
+        .contact-info-panel h2 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .contact-info-panel p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .info-card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background-color: var(--bg-card);
+            border: 1px solid #222733;
+            padding: 1.2rem;
+            border-radius: 6px;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            line-height: 1;
+        }
+
+        .info-details h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.1rem;
+        }
+
+        .info-details p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* --- COLUMN 2: BOOKING INTAKE FORM --- */
+        .booking-form-box {
+            background-color: var(--bg-card);
+            border: 1px solid #222733;
+            padding: 3rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid #2d3748;
+            border-radius: 4px;
+            padding: 0.85rem 1rem;
+            color: var(--white);
+            font-family: var(--font-stack);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-form {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--neon-blue);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-form:hover {
+            background-color: var(--white);
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER COMPONENT --- */
+        footer {
+            background-color: #0b0c0f;
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #556375;
+            border-top: 1px solid #161920;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .booking-form-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR & BRANDED TEXT LOGO -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-main">SK</span>
+                <span class="logo-accent">Ssekabira Spray Works</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="sk_gallery_page.html">gallery</a></li>
+                    <li><a href="work.html">Our Work</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CORE PAGE BANNER CONTAINER -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get A <span>Free Quote</span></h1>
+            <p>Ready to bring your vehicle back to a mirror-like factory shine? Drop us a message or schedule a workshop inspection today.</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTACT INTERACTIVE REGION -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- COLUMN 1: DIRECT DETAILS INFO PANEL -->
+                <div class="contact-info-panel">
+                    <h2>Let's Talk Shop</h2>
+                    <p>Stop by our professional spray bay facility for an exact paint-depth scan and accurate price estimation, or reach out directly via phone or email.</p>
+                    
+                    <div class="info-card-list">
+                        
+                        <!-- Contact Detail Card 1 -->
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-details">
+                                <h4>Workshop Location</h4>
+                                <p>Bwaise..</p>
+                                <p></p>

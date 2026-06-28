@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Ssekabira Spray Works</title>
+    <style>
+        /* --- BRAND DESIGN SYSTEM & THEME --- */
+        :root {
+            --bg-dark: #0f1115;       /* Deep industrial charcoal */
+            --bg-card: #161920;       /* Lighter gray for content cards */
+            --neon-blue: #00d2ff;     /* Primary electric accent color */
+            --neon-glow: rgba(0, 210, 255, 0.4);
+            --text-light: #f4f5f7;    /* Primary text */
+            --text-muted: #94a3b8;    /* Secondary text */
+            --white: #ffffff;
+            --font-stack: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* --- STYLESHEET RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- LOGO & NAVIGATION --- */
+        header {
+            background-color: rgba(22, 25, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #222733;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-main {
+            color: var(--white);
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            margin-right: 8px;
+        }
+
+        .logo-accent {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-glow);
+        }
+
+        /* --- PAGE HEADER SECTION --- */
+        .page-header {
+            padding: 5rem 0 3rem 0;
+            text-align: center;
+            background: linear-gradient(to bottom, #11141b, var(--bg-dark));
+            border-bottom: 1px solid #161920;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- SERVICES GRID LAYER --- */
+        .services-section {
+            padding: 4rem 0 6rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid #222733;
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #313b4f;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-card:hover::before {
+            background-color: var(--neon-blue);
+        }
+
+        .service-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-number {
+            color: rgba(0, 210, 255, 0.08);
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .service-card h2 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- BULLET POINT BENEFITS --- */
+        .service-features {
+            list-style: none;
+            border-top: 1px solid #222733;
+            padding-top: 1.2rem;
+        }
+
+        .service-features li {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        /* --- FOOTER COMPONENT --- */
+        footer {
+            background-color: #0b0c0f;
+            padding: 2.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #556375;
+            border-top: 1px solid #161920;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR & BRANDED TEXT LOGO -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-main">SK</span>
+                <span class="logo-accent">Ssekabira Spray Works</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="sk_gallery_page.html">gallery</a></li>
+                    <li><a href="work.html">Our Work</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CORE PAGE BANNER CONTAINER -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our <span>Workshop Services</span></h1>
+            <p>Professional surface preparation and high-caliber spray applications engineered to look striking and stand the test of time.</p>
+        </div>
+    </section>
+
+    <!-- CORE WORKSHOP SERVICES DISPLAY -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-grid">
+
+                <!-- Service Card 1 -->
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">🚗</div>
+                    <h2>Full Vehicle Resprays</h2>
+                    <p>Total exterior transformations using premium base coats and ultra-durable clear coats to restore a pristine factory showroom finish.</p>
+                    <ul class="service-features">
+                        <li>Complete paint stripping & rust removal</li>
+                        <li>Multi-layer chemical primer application</li>
+                        <li>High-gloss oven-baked finish</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">🔧</div>
+                    <h2>Panel & Scratch Repair</h2>
+                    <p>Targeted paint blending for individual panels, doors, and bumpers following minor accidents or deep scratch blemishes.</p>
+                    <ul class="service-features">
+                        <li>Digital absolute color matching</li>
+                        <li>Seamless spot-repair blending</li>
+                        <li>Deep clear-coat scratch elimination</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">🏍️</div>
+                    <h2>Custom Matt & Gloss Finishes</h2>
